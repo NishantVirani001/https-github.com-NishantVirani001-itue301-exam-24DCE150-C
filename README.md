@@ -12,7 +12,7 @@ MedCare Plus is a Hospital Appointment System developed as part of Advanced Web 
 
 ## Project Structure
 ```
-itue301-exam-24DCE150-A/
+itue301-exam-24DCE150-C/
 │
 ├── frontend/                 # Vite + React Client
 │   ├── src/
