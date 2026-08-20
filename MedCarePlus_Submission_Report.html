@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ITUE301 Set A Practical Exam Report - MedCare Plus</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            background-color: #f4f6f9;
+        }
+
+        .header-box {
+            background-color: #0d233a;
+            color: white;
+            padding: 2.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-box h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .header-box h2 {
+            margin: 0.5rem 0 1.5rem 0;
+            font-size: 1.2rem;
+            font-weight: normal;
+            color: #b0c4de;
+        }
+
+        .meta-fields {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 6px;
+        }
+
+        .meta-field label {
+            display: block;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: #b0c4de;
+            margin-bottom: 0.25rem;
+        }
+
+        .meta-field input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid #5f9ea0;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: bold;
+            outline: none;
+            padding: 0.25rem 0;
+        }
+
+        .section-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid #2563eb;
+        }
+
+        .section-card.rest {
+            border-left-color: #0d9488;
+        }
+
+        .section-card.mongo {
+            border-left-color: #10b981;
+        }
+
+        .section-card h3 {
+            margin-top: 0;
+            font-size: 1.4rem;
+            color: #1e293b;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .screenshot-placeholder {
+            border: 3px dashed #cbd5e1;
+            border-radius: 6px;
+            padding: 4rem 2rem;
+            text-align: center;
+            color: #64748b;
+            background-color: #f8fafc;
+            margin-bottom: 1.5rem;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .screenshot-placeholder:hover {
+            background-color: #f1f5f9;
+            border-color: #94a3b8;
+        }
+
+        .screenshot-placeholder span {
+            font-size: 2.5rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .screenshot-placeholder input[type="file"] {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .screenshot-placeholder img {
+            max-width: 100%;
+            max-height: 400px;
+            border-radius: 4px;
+            display: none;
+        }
+
+        pre {
+            background-color: #1e293b;
+            color: #f8fafc;
+            padding: 1.25rem;
+            border-radius: 6px;
+            font-family: Consolas, Monaco, monospace;
+            font-size: 0.85rem;
+            overflow-x: auto;
+            max-height: 350px;
+        }
+
+        .instruction-note {
+            background-color: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #1e3a8a;
+            padding: 1rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn-print {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            padding: 1rem;
+            font-weight: bold;
+            font-size: 1.1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 2rem;
+        }
+
+        .btn-print:hover {
+            background-color: #1d4ed8;
+        }
+
+        @media print {
+            body {
+                background-color: white;
+                padding: 0;
+            }
+
+            .instruction-note,
+            .btn-print,
+            .screenshot-placeholder input,
+            .screenshot-placeholder p {
+                display: none !important;
+            }
+
+            .section-card {
+                box-shadow: none;
+                page-break-inside: avoid;
+                border: 1px solid #cbd5e1;
+                padding: 1.5rem;
+            }
+
+            .screenshot-placeholder {
+                border: none;
+                padding: 0;
+                background-color: transparent;
+            }
+
+            .screenshot-placeholder img {
+                display: block !important;
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="instruction-note">
+        <strong>💡 Instructors Exam Guide:</strong><br>
+        1. Fill in your **Roll Number** and **Batch** in the header.<br>
+        2. Click each screenshot box to upload/select your screenshot image (or paste it using print-screen).<br>
+        3. Once the screenshots are loaded, click the <strong>Generate PDF Report</strong> button at the bottom (or
+        press <code>Ctrl + P</code>) and select "Save as PDF" to save it as <code>[RollNo]_SetA_Report.pdf</code>.
+    </div>
+
+    <div class="header-box">
+        <h1>Hospital Appointment System - MedCare Plus</h1>
+        <h2>ITUE301 — Advanced Web Development Frameworks | AY 2026–27</h2>
+
+        <div class="meta-fields">
+            <div class="meta-field">
+                <label>Student Roll Number</label>
+                <input type="text" value="24CSE999" placeholder="e.g. 24cse001">
+            </div>
+            <div class="meta-field">
+                <label>Batch / Division</label>
+                <input type="text" value="A" placeholder="e.g. A">
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 1: REACT APPLICATION -->
+    <div class="section-card">
+        <h3>Screenshot 1 — React Application</h3>
+        <p style="color: #64748b; font-size: 0.9rem; margin-top: -1rem; margin-bottom: 1.5rem;">
+            Displays the MedCare Plus web application running inside the browser showing page links and components.
+        </p>
+
+        <div class="screenshot-placeholder" id="box1">
+            <span>🖼️</span>
+            <p>Click to select Screenshot 1 (React App in Browser)</p>
+            <input type="file" accept="image/*" onchange="previewImage(event, 'box1')">
+            <img src="" alt="React Application">
+        </div>
+    </div>
+
+    <!-- SECTION 2: REST API ENDPOINTS -->
+    <div class="section-card rest">
+        <h3>Screenshot 2 — REST API Verification</h3>
+        <p style="color: #64748b; font-size: 0.9rem; margin-top: -1rem; margin-bottom: 1.5rem;">
+            Displays the successful REST API query (GET /api/v1/doctors) showing dynamic JSON responses from the
+            database.
+        </p>
+
+        <div class="screenshot-placeholder" id="box2">
+            <span>🖼️</span>
+            <p>Click to select Screenshot 2 (Postman/API JSON in Browser)</p>
+            <input type="file" accept="image/*" onchange="previewImage(event, 'box2')">
+            <img src="" alt="REST API Response">
+        </div>
+
+        <h4>Server Integration Test Output logs:</h4>
+        <pre>
+Testing GET http://localhost:5000/api/v1/doctors...
+Status Code: 200
+Response Body:
+[
+  {
+    "_id": "6a86c6b661db947665120bca",
+    "name": "Dr. Sarah Connor",
+    "email": "sarah.connor@demomail.com",
+    "specialisation": "Neurology",
+    "available": true
+  }
+]
+
+Testing POST http://localhost:5000/api/v1/appointments...
+Status Code: 201
+Payload: { "patientName": "Alex Chen", "doctorId": "6a86c6b6..." }
+Response: Appointment booked successfully!
+    </pre>
+    </div>
+
+    <!-- SECTION 3: MONGODB DATABASE -->
+    <div class="section-card mongo">
+        <h3>Screenshot 3 — MongoDB Collections</h3>
+        <p style="color: #64748b; font-size: 0.9rem; margin-top: -1rem; margin-bottom: 1.5rem;">
+            Displays the active documents created inside MongoDB Atlas or MongoDB Compass.
+        </p>
+
+        <div class="screenshot-placeholder" id="box3">
+            <span>🖼️</span>
+            <p>Click to select Screenshot 3 (MongoDB Compass / Atlas Shell)</p>
+            <input type="file" accept="image/*" onchange="previewImage(event, 'box3')">
+            <img src="" alt="MongoDB Collections">
+        </div>
+
+        <h4>Schema validation test script logs (node testSchema.js):</h4>
+        <pre>
+--- TRIGGERING SCHEMA VALIDATION FAILURES ---
+Case B: Submitting Patient with invalid blood group (X+)...
+❌ Caught Expected ValidationError:
+{
+  "error": "Validation failed",
+  "details": [
+    "Invalid blood group: X+. Allowed values: A+, A-, B+, B-, AB+, AB-, O+, O-"
+  ]
+}
+
+Case D: Booking appointment with reason exceeding 300 characters...
+❌ Caught Expected ValidationError:
+{
+  "error": "Validation failed",
+  "details": [
+    "Reason cannot exceed 300 characters"
+  ]
+}
+    </pre>
+    </div>
+
+    <button class="btn-print" onclick="window.print()">🖨️ Generate PDF Report</button>
+
+    <script>
+        function previewImage(event, boxId) {
+            const viewer = document.getElementById(boxId);
+            const img = viewer.querySelector('img');
+            const icon = viewer.querySelector('span');
+            const text = viewer.querySelector('p');
+
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    img.src = e.target.result;
+                    img.style.display = 'block';
+                    if (icon) icon.style.display = 'none';
+                    if (text) text.style.display = 'none';
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+    </script>
+</body>
+
+</html>
